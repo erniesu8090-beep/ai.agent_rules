@@ -109,7 +109,7 @@
 | `deny` 能否一定防凍結 | 無官方說明 | **查不到** | 無 | 2026-10-25 |
 | Python 3.11 安全更新 | 到 2027-10 結束（管制機目前維持 3.11，2026-11-26 實測無 3.13） | 官方 | https://peps.python.org/pep-0664/ | 2026-10-25 |
 | Python 3.13 安全更新（NAS 容器鏡像用） | 到 2029-10 結束 | 官方 | https://peps.python.org/pep-0719/ | 2026-11-16 |
-| `google-colab-cli` 平台 | 只支援 Linux、macOS；Windows 不支援 | 官方 | https://pypi.org/project/google-colab-cli/ | 2026-10-27 |
+| `google-colab-cli` 平台 | 官方頁面原標示支援 Linux、macOS（Windows 不支援），但 2026-11-30 管制機 Windows 實測以 `uv tool install` 成功安裝 v0.7.5（`colab.exe`） | 官方／實測 | https://pypi.org/project/google-colab-cli/ （2026-10-27）；2026-11-30 管制機實測 | 2026-11-30 |
 | Colab G4 顯卡 | NVIDIA RTX PRO 6000 Blackwell Server Edition，96GB GDDR7 | 官方 | Colab 官方資源頁 | 2026-10-27 |
 | Gemini 生圖高頻呼叫限流（HTTP 429） | 連續快速呼叫易觸發 RPM 上限與 429 `RESOURCE_EXHAUSTED` 暫時冷卻（5～15 分鐘）；批次腳本需加 15～20 秒間隔與 60 秒退避 | 實測 | 2026-10-26 批量生圖實測 | 2026-10-26 |
 | 管制機 VBS `Shell.Application` 防毒攔截 | VBScript 呼叫 `Shell.Application`（`ShellExecute`）啟動外部程式會被端點防毒（Apex One）行為監控直接攔截並告警；GUI 啟動優先改用 `.cmd`／`.bat` 搭配 `start` | 實測 | 2026-10-20 管制機實測 | 2026-10-20 |

@@ -10,7 +10,7 @@
 
 ## B. 安裝軟體與 Python
 - 僅裝「目前使用者、免管理員」軟體（見 UAC 盾牌就停）；AI 工具僅 Antigravity 與 OpenCode（無 Claude Code、Codex）。
-- Python 3.11.9 未加 PATH（本機目前僅有 3.11 與 3.12，無 3.13）：建 venv 用 `py -3.11 -m venv .venv`，執行一律用 `.venv\Scripts\python.exe`（勿直呼 `python` 指到 Win 假捷徑）。
+- 本機僅有 Python 3.11（PATH 預設 `python`）與 3.12（`py` 預設 `*`），無 3.13（2026-11-30 實測）：建 venv 固定用 `py -3.11 -m venv .venv`，執行一律用 `.venv\Scripts\python.exe`；`uv`／`ruff`／`ty`（`uv tool install`）僅作開發期工具，不入專案 `requirements.txt`。
 
 ## C. 終端機與語法
 - 為 Windows PowerShell 5.1，禁 PS7 語法（見 `guidelines/script_encoding.md`）：`?.`、`??`、`&&`／`||`、三元 `a ? b : c`、`ConvertFrom-Json -AsHashtable`、`ForEach-Object -Parallel`。字碼頁 950（Big5）：含中文 `.ps1` 必存 UTF-8 with BOM；cmd `type` 看 UTF-8 會亂碼，改用記事本。

@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-11-28（住家開發機）
+> 最後更新：2026-11-30（管制機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔 → `README.md`「三、檔案總覽」
 
 ## 一、目前階段
@@ -44,6 +44,7 @@
 33. 根治住家機 Antigravity 偶發漏發圖卡問題（2026-11-25）：查證開新對話因 14 個 Plugins／43 個 Skills 致初始上下文高達 35,944 tokens（遠高於管制機），且規則誤刪「禁寫冒號引導尾句」容易讓模型收尾漏發工具；修正 `global_rules.md` 第 8 行改回禁寫冒號引導結尾句，並新增 Antigravity `Stop` Hook（`templates/hooks/ag_stop_card_guard.py`，僅開發機／通用機安裝，管制機因防毒不裝）於漏發時自動拉回補發，同時盤點 14 個 Plugins 供使用者瘦身。
 34. 雙向融合 Downloads（2026-11-26 版）1～4 項精華與現行實戰防護（2026-11-26）：新增 `templates/deploy_nas/`（標準 Python 3.13 NAS Docker 容器與反向中繼架構指南）、`machine_rules/sandbox.md`（安裝腳本新增第 5 種 `sandbox` 模式）、`guidelines/script_encoding.md` 與 `guidelines/claude_code_rules.md`；`global_rules.md` 融入 EGM 第 ④ 題與 `/swarm` 提示並完整保留 Codex、Stop Hook 防漏圖卡、前端 UI 美學、AI 生圖與商業收納（最長 `controlled` 合成版 113 行／19,822 bytes，低於 200 行與 24KB 上限）；更新 `machine_rules/controlled.md` 與 `personal.md` 納入管制機日間（`07:30~17:30`）網路放行狀態，並補齊 `docs/`（2026-11-22 官方查證、四種子代理模式與 `Orchestrator`、雲端 Remote VM 沙盒與 `/prompt-audit`）；依管制機實測維持公司／管制機 Python 3.11（NAS 容器用 3.13）。
 35. 參照同事工具總覽補強腳本驗證與開發／成品依賴邊界（2026-11-28）：於 `guidelines/script_encoding.md` 新增開發機 `pwsh` 與成品 `powershell.exe` 5.1 雙軌分流及 `Language.Parser` 語法自動驗證指令；於 `README.md`「開發用 CLI 清單」補入 `PowerShell` 列並註明 `ruff`／`ty` 僅裝開發機、`playwright` 僅裝專案 `.venv`；於 `templates/AGENTS_company.md`（公司規則版本 `2026-11-28`）納入 `compileall`／`Language.Parser` 驗證範例及開發期工具不入 `requirements.txt` 規範。
+36. 管制機 CLI 盤點、安裝 `ruff`／`ty` 與同步文件（2026-11-30）：於管制機透過 `uv tool install` 安裝 `ruff 0.17.6` 與 `ty 0.0.113`（裝於使用者獨立工具環境，不寫入公司專案 `requirements.txt`）；同步更新 `README.md`「開發用 CLI 清單」管制機欄（`python`、`pip`、`uv`、`ruff`、`ty`、`node`/`npm`/`npx`、`colab`）、`machine_rules/controlled.md` Python PATH 現況及 `docs/verification_sources.md` `google-colab-cli` Windows 實測紀錄，通過倉庫驗證並重裝本機規則。
 
 ## 二、使用者已確認的事
 
@@ -233,3 +234,4 @@
 | 2026-11-26 | 管制機 | 混合雙向吸收 Downloads 版（2026-11-26）1～4 項與現行規範：納入 `templates/deploy_nas/`、`machine_rules/sandbox.md`、`guidelines/` 2 檔、EGM／`/swarm` 卡片提示、`docs/` 最新官方查證（四種子代理／`Orchestrator`／雲端沙盒／`/prompt-audit`）與管制機日間網路放行；保留 Codex 支援、Stop Hook、美學、生圖、商業收納並維持公司／管制機 Python 3.11（NAS 容器用 3.13），通過全部驗證與 OpenCode CLI 唯讀審查 |
 | 2026-11-28 | 住家開發機 | 更新 README.md「開發用 CLI 清單」Python 列補入 `ruff` 與 `ty`（`uv tool install`），並完成住家開發機 CLI 盤點與建立 `~/.local/bin/opencode.cmd` 墊片銜接桌面版 `opencode-cli.exe` |
 | 2026-11-28 | 住家開發機 | 參照同事環境總覽補強 `guidelines/script_encoding.md`（`pwsh`／`powershell.exe` 5.1 雙軌分流與 `Language.Parser` 自動驗證）、`README.md`（`PowerShell` CLI 列與 `ruff`/`ty`/`playwright` 安裝邊界）與 `templates/AGENTS_company.md`（公司規則版本 `2026-11-28`） |
+| 2026-11-30 | 管制機 | 盤點管制機 CLI 並透過 `uv tool install` 安裝 `ruff`（0.17.6）與 `ty`（0.0.113）；同步更新 `README.md`、`machine_rules/controlled.md`、`docs/verification_sources.md` 與本檔紀錄，通過倉庫驗證並重裝本機規則 |
