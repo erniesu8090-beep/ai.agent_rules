@@ -100,7 +100,8 @@ flowchart TB
 | `guidelines/claude_code_rules.md` | AI 與人 | Claude Code 專屬進階規則、並存細節與防凍結設定備忘 |
 | `guidelines/script_encoding.md` | AI 與人 | `.bat`／`.vbs`／`.ps1`／`.sh` 編碼避坑、CP950、PowerShell 5.1 限制與跨 Linux `sys.platform` 分流規範 |
 | [`ai.agent_skills`](../ai.agent_skills/) | AI 與人 | 獨立對稱之技能母本庫（收錄全域與專案專屬 Skills：`opencode-runner`、`prompt-audit`、`threejs`、`frontend-suite`、`document-skills` 等，安裝腳本自動偵測連動） |
-| `docs/ai_agent_engineering.md` | AI 與人 | LLM／agent 原理、七層演進、上下文管理、四種子代理決策樹、Harness 稽核 A～J｜什麼時候讀：想理解「為什麼要這樣設計規則」、要稽核或改善 agent 環境時 |
+| `docs/ai_agent_engineering.md` | AI 與人 | LLM／agent 原理、七層演進、上下文管理、Harness 稽核 A～J｜什麼時候讀：想理解「為什麼要這樣設計規則」、要稽核或改善 agent 環境時 |
+| `docs/subagent_guide.md` | AI 與人 | 多代理派工紅線、全工況最佳配置總表與黃金日常組合、四種子代理模式（`invoke_subagent` / `opencode-runner` / `EGM` / `/swarm` vs. `Orchestrator`）｜什麼時候讀：要決定開哪種代理、配什麼模型、如何平行開發或抓漏時 |
 | `docs/coding_agent_features_table.md` | AI 與人 | 各家 coding agent 功能對照表（含四種子代理／EGM／`Orchestrator` 與雲端沙盒），附查證日期｜什麼時候讀：寫規則、改安裝腳本、懷疑工具讀不到規則時 |
 | `docs/claude_code_permissions_deny.md` | AI 與人 | Claude Code 防凍結規則與 `permissions.deny` 設定說明｜什麼時候讀：新增敏感專案、Claude 被 safeguards 擋住時 |
 | `docs/rule_maintenance_sop.md` | AI 與人 | 規則整理與 Harness 稽核 SOP（含 `/prompt-audit` 快篩）：盤點、提案、套用、驗證、停損｜什麼時候讀：規則超過 200 行、同一件事寫在很多檔案、每月整理時 |
@@ -112,6 +113,7 @@ flowchart TB
 
 > **建議閱讀順序**：
 > - 第一次接觸：`ai_agent_engineering.md` 第一～五節 → `coding_agent_features_table.md` 第一～三、五節。
+> - 日常派工與子代理選型：`subagent_guide.md` → `coding_agent_features_table.md` 2-2-1 節。
 > - 要動手改規則：`rule_maintenance_sop.md` → `ai_agent_engineering.md` 第六節 → `verification_sources.md`。
 > - Claude 被擋：`claude_code_permissions_deny.md` 第一～六節。
 
