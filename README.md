@@ -285,6 +285,7 @@ flowchart LR
 | Node.js | `node`、`npm`、`npx` | 都要 | 已安裝（2026-11-30 實測免管理員裝於 `%LOCALAPPDATA%\Programs\nodejs`，按需使用） |
 | 雲端部署 | `wrangler`（Cloudflare，`npm i -g`）、`gcloud`／`gsutil`／`bq`（Google Cloud SDK） | 需要時安裝 | 不安裝（連線未確認） |
 | 雲端運算 | `colab`（Google Colab，`uv tool install google-colab-cli --python 3.12`） | Ubuntu 需要時安裝／Windows 不支援 | 已安裝（2026-11-30 實測透過 `uv tool install` 搭配 Python 3.12 安裝 `google-colab-cli`） |
+| 知識庫／筆記本 | `notebooklm`（NotebookLM，`uv tool install "notebooklm-py[browser]"`） | 需要時安裝 | 已安裝（2026-12-14 實測透過 `uv tool install "notebooklm-py[browser]"` 安裝 v0.8.7，可正常認證與存取） |
 
 ### 專案內資料夾（商業軟體式收納）
 
