@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-12-02（管制機）
+> 最後更新：2026-12-16（管制機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔 → `README.md`「三、檔案總覽」
 
 ## 一、目前階段
@@ -46,8 +46,11 @@
 35. 參照同事工具總覽補強腳本驗證與開發／成品依賴邊界（2026-11-28）：於 `guidelines/script_encoding.md` 新增開發機 `pwsh` 與成品 `powershell.exe` 5.1 雙軌分流及 `Language.Parser` 語法自動驗證指令；於 `README.md`「開發用 CLI 清單」補入 `PowerShell` 列並註明 `ruff`／`ty` 僅裝開發機、`playwright` 僅裝專案 `.venv`；於 `templates/AGENTS_company.md`（公司規則版本 `2026-11-28`）納入 `compileall`／`Language.Parser` 驗證範例及開發期工具不入 `requirements.txt` 規範。
 36. 管制機 CLI 盤點、安裝 `ruff`／`ty` 與同步文件（2026-11-30）：於管制機透過 `uv tool install` 安裝 `ruff 0.17.6` 與 `ty 0.0.113`（裝於使用者獨立工具環境，不寫入公司專案 `requirements.txt`）；同步更新 `README.md`「開發用 CLI 清單」管制機欄（`python`、`pip`、`uv`、`ruff`、`ty`、`node`/`npm`/`npx`、`colab`）、`machine_rules/controlled.md` Python PATH 現況及 `docs/verification_sources.md` `google-colab-cli` Windows 實測紀錄，通過倉庫驗證並重裝本機規則。
 37. 拆出多代理與子代理派工專篇 `docs/subagent_guide.md`（2026-12-02）：吸收 `Downloads/03_subagent_guide.md`（全工況最佳配置總表、黃金日常 4 原則、EGM vs. Swarm 模型指定差異與 Native Swarm 原則），保留現行 `docs/` 檔名不動並修正交叉連結與 `opencode --agent plan` 完整參數；精簡 `docs/ai_agent_engineering.md` 第 7-1～7-3 節改為導連，並同步更新 `README.md` 檔案總覽與閱讀順序。
+38. 更新 `global_rules.md` 提問卡片 ①～④ 與對齊最新 `Neon` 分級模型配置（2026-12-16）：於卡片 ① 補入 Antigravity `/grill-me`（開新專案／需求尚模糊）與 `/plan`（超大型跨檔改動）附註；卡片 ③ 納入「3 個以上獨立模組平行開發」觸發條件、主對話參考檔位（日常 `Neon Medium`／多步驟 `Orchestrator Neon High+Low`／複雜卡關 `Neon Extra High`）與各工況推薦機制（`invoke_subagent` `research`/`flash`、`opencode-runner`、`/swarm` `Neon High`＋`Neon Low`）；卡片 ④ EGM 區分標準（繼承主模型）與省額度（`flash`），並同步更新 `docs/subagent_guide.md` 與 `README.md`。
 
 ## 二、使用者已確認的事
+
+- **提問卡片 ①～④ 精細化與 `Neon` 分級模型配置定案（2026-12-16 管制機使用者確認）**：將 Antigravity `/grill-me`、`/plan` 附註、主對話模型參考（`Neon Medium`／`Orchestrator Neon High+Low`／`Neon Extra High`）、子代理工況推薦（`invoke_subagent` `research`/`flash`、`opencode-runner`、`/swarm` `Neon High`＋`Neon Low`）及 EGM 標準／省額度區分融入 `global_rules.md`，並同步對齊 `docs/subagent_guide.md` 與 `README.md`。
 
 - **Downloads 2026-11-26 版混合雙向吸收定案（2026-11-26 管制機使用者確認）**：吸收 `templates/deploy_nas/`、`machine_rules/sandbox.md`、`guidelines/` 外移減壓結構、EGM／`/swarm` 提示與 `docs/` 2026-11-22～26 查證（Remote VM、四種子代理模式＋`Orchestrator`、`/prompt-audit`），同時完整保留現行 `Codex` 支援、`ag_stop_card_guard.py` Stop Hook 與禁引導結尾句、前端 UI 美學、AI 生圖與商業收納等實戰規範；因管制機實測僅有 Python 3.11／3.12（無 3.13），管制機與公司專案維持 Python 3.11，僅 NAS Docker 容器範本使用 Python 3.13。
 
@@ -237,3 +240,4 @@
 | 2026-11-28 | 住家開發機 | 參照同事環境總覽補強 `guidelines/script_encoding.md`（`pwsh`／`powershell.exe` 5.1 雙軌分流與 `Language.Parser` 自動驗證）、`README.md`（`PowerShell` CLI 列與 `ruff`/`ty`/`playwright` 安裝邊界）與 `templates/AGENTS_company.md`（公司規則版本 `2026-11-28`） |
 | 2026-11-30 | 管制機 | 盤點管制機 CLI 並透過 `uv tool install` 安裝 `ruff`（0.17.6）與 `ty`（0.0.113）；同步更新 `README.md`、`machine_rules/controlled.md`、`docs/verification_sources.md` 與本檔紀錄，通過倉庫驗證並重裝本機規則 |
 | 2026-12-02 | 管制機 | 吸收 `Downloads/03_subagent_guide.md` 拆出專篇 `docs/subagent_guide.md`（新增全工況最佳配置總表、黃金 4 原則與 EGM vs. Swarm 模型差異），保留現行 `docs/` 檔名並修正交叉連結與 `opencode --agent plan` 指令；精簡 `docs/ai_agent_engineering.md` 第 7-1～7-3 節導連並更新 `README.md` 與本檔紀錄，通過全項倉庫檢查 |
+| 2026-12-16 | 管制機 | 更新 `global_rules.md` 提問卡片 ①～④（`/grill-me`、`/plan` 附註、`Neon` 分級模型配置、EGM 標準／省額度區分），同步對齊 `docs/subagent_guide.md`、`README.md` 與本檔紀錄，並通過完整倉庫驗證 |

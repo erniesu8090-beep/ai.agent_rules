@@ -237,8 +237,8 @@ flowchart LR
 
 ### 日常開發體驗（免記指令，全靠互動式提問卡片）
 
-- **不需背 `/plan`、`/grill-me` 等指令**：直接用白話輸入需求（維持 Vibe Coding）。當任務屬於新規劃、有 2 種以上做法，或會修改 3 個以上檔案／跨檔案連動／單檔大改／觸及設計定案或 EGM 關鍵字時，全域規則會強制 AI 先跳出選擇題卡片（`ask_question`／`AskUserQuestion`／`question`／`request_user_input`）。
-- **一張卡片對齊決策**：卡片會一次問齊 **① 規劃方案與預計影響檔案**（首項標推薦並附白話優缺點）、**② 自我迴圈驗證方式**（改完自動跑測試修到過為止），並依情境動態加問 **③ 是否派子代理分工或唯讀挑錯（含高風險建議 OpenCode 與大模組提示 `/swarm`）**、**④ 是否啟動 EGM 技能（預設略過省額度）**。
+- **不需背 `/plan`、`/grill-me` 等指令**：直接用白話輸入需求（維持 Vibe Coding）。當任務屬於新規劃、有 2 種以上做法，或會修改 3 個以上檔案／跨檔案連動／單檔大改／觸及設計定案或 EGM 關鍵字時，全域規則會強制 AI 先跳出選擇題卡片（`ask_question`／`AskUserQuestion`／`question`／`request_user_input`）。僅於「開新專案／需求尚模糊」或「超大型跨檔改動怕改亂」時，卡片 ① 會主動提醒可改手動輸入 Antigravity `/grill-me` 或 `/plan`。
+- **一張卡片對齊決策**：卡片會一次問齊 **① 規劃方案與預計影響檔案**（首項標推薦並附白話優缺點）、**② 自我迴圈驗證方式**（改完自動跑測試修到過為止），並依情境動態加問 **③ 是否派子代理**（留主對話參考 `Neon Medium`／`Orchestrator Neon High+Low`／`Neon Extra High`；依工況推薦 `invoke_subagent` `research`/`flash`、`opencode-runner` 唯讀抓漏或大模組提示 `/swarm` `Neon High`＋`Neon Low`）、**④ 是否啟動 EGM 技能**（首項略過省額度，其餘區分標準繼承主模型與省額度 `flash`）。
 - **已明確指定改法的小修改**（例如改一句文字、調按鈕位置）：直接輸入需求即可，AI 不會跳卡片打擾。
 
 ---

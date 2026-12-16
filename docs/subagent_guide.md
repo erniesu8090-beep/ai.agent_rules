@@ -1,6 +1,6 @@
 # 多代理與子代理派工指南
 
-> 更新日期：2026-12-02（自 [`ai_agent_engineering.md`](./ai_agent_engineering.md) 原 7-1～7-3 節拆出）
+> 更新日期：2026-12-16（自 [`ai_agent_engineering.md`](./ai_agent_engineering.md) 原 7-1～7-3 節拆出；對齊最新 `Neon` 分級模型配置）
 > 用途：日常派工決策、四種子代理模式、模型分級配置（`Orchestrator` / `invoke_subagent` / `opencode-runner` / `EGM` / `/swarm`）與 Native Swarm 協同原則。
 > 關聯文件：底層原理與安全可靠性見 [`ai_agent_engineering.md`](./ai_agent_engineering.md)；六大元件與工具手腳分工見該檔 5-4 節；各家工具原生規格與實測限制見 [`coding_agent_features_table.md`](./coding_agent_features_table.md) 2-2-1 節。
 
@@ -51,23 +51,23 @@
 
 | 工況 | 首選機制 | 建議模型配置 | 為何選它（重點） | 何時改用替代方案 |
 |---|---|---|---|---|
-| **需求釐清與架構規劃**（中小～大型） | **主對話 `Orchestrator`** | 規劃端 **Neon**（自動接力） | 規劃最吃推理能力與完整上下文，單線連貫討論不掉細節 | 全新大型專案或 `SPEC.md` 定案前想逼出設計盲區 → 改啟 **`EGM`**（`/egm-brainstorm`、`/egm-draft`） |
+| **需求釐清與架構規劃**（中小～大型） | **主對話 `Orchestrator`** | 日常 **`Neon Medium`**；多步驟開 **`Orchestrator (Neon High+Low)`**；複雜卡關切 **`Neon Extra High`** | 規劃最吃推理能力與完整上下文，單線連貫討論不掉細節 | 全新大型專案或 `SPEC.md` 定案前想逼出設計盲區 → 改啟 **`EGM`**（`/egm-brainstorm`、`/egm-draft`） |
 | **大範圍查檔／跨倉盤點** | **`invoke_subagent`（`research`）** | 主對話 **Neon** ＋ 子代理 **`Model: "flash"`** | 把大量讀檔雜訊隔在主對話外，`flash` 萃取清單省額度，最後由主對話 Neon 跨檔複核 | 僅查 1～3 個檔案 → **留主對話直接讀** |
-| **撰寫／修改程式碼**（日常單線、前後相依） | **主對話 `Orchestrator`** | 規劃 **Neon** ＋ 執行 **Hydrogen**（自動切換） | 改碼與除錯仰賴連貫記憶，以 Hydrogen 速度與額度完成 80% 動手工作，卡關由 Neon 接手 | 改文字或單一明確小修 → 直接切單模型 **Hydrogen** |
-| **撰寫／修改程式碼**（大型跨模組平行開發） | **`/swarm`** | Coordinator：**Neon**<br>Workers：**`Gemini 4 Hydrogen`** | 唯一能**精準指名具體型號**且支援**獨立工作區隔離（`share`/`branch`）**的平行寫碼模式 | 少於 3 個獨立模組或前後相依 → **絕不用 Swarm**，改用 `Orchestrator` |
+| **撰寫／修改程式碼**（日常單線、前後相依） | **主對話 `Orchestrator`** | 多步驟 **`Orchestrator (Neon High+Low)`**（日常輕量 **`Neon Medium`**，複雜卡關切 **`Neon Extra High`**） | 改碼與除錯仰賴連貫記憶，由 `Neon High` 控管架構、`Neon Low` 承擔 80% 實作與除錯，卡關切 `Extra High` | 改文字或單一明確小修 → 直接單模型 **`Neon Medium`**（或 `Low`） |
+| **撰寫／修改程式碼**（大型跨模組平行開發） | **`/swarm`** | Coordinator：**`Neon High`**<br>Workers：**`Neon Low`** | 唯一能**精準指名具體型號**且支援**獨立工作區隔離（`share`/`branch`）**的平行寫碼模式 | 少於 3 個獨立模組或前後相依 → **絕不用 Swarm**，改用 `Orchestrator` |
 | **程式碼審查／高風險抓漏**（登入、權限、刪檔、金流、大改後） | **`opencode-runner`** | 預設 **`deepseek-v4.1-flash-free#high`**（`--agent plan` 鎖唯讀） | **消除同廠雙胞胎盲區**，走免費閘道**零消耗 Antigravity 旗艦額度**；最多可錯峰開 3 個並行 | 僅需 Antigravity 內對照規格或管制機無法連目標模型 → **`invoke_subagent`（`research`）** |
-| **文件／設計規格審查、補 README、查文件脫節** | **`EGM`**（`/egm-review`、`/egm-bootstrap`、`/egm-drift-report`） | 主對話 Neon；省額度時指定金魚用 `flash` | 多隻**失憶金魚**從零上下文挑文件漏洞與術語盲區，由 `egm-synthesizer` 彙整去重 | 只改小 README 或內部小文件 → **略過 EGM**，主對話直接校對 |
-| **檢驗／跑測試／自修迴圈** | **主對話 `Orchestrator`** | 執行端 **Hydrogen**（兩次失敗停損） | 跑指令、看 traceback、修完重跑屬單線迴圈，不需開子代理 | Swarm 跨模組驗收 → 配 1 位專職 **`Verifier`**（只驗不改） |
+| **文件／設計規格審查、補 README、查文件脫節** | **`EGM`**（`/egm-review`、`/egm-bootstrap`、`/egm-drift-report`） | 標準（繼承主模型）或省額度（指定金魚用 `flash`） | 多隻**失憶金魚**從零上下文挑文件漏洞與術語盲區，由 `egm-synthesizer` 彙整去重 | 只改小 README 或內部小文件 → **略過 EGM**，主對話直接校對 |
+| **檢驗／跑測試／自修迴圈** | **主對話 `Orchestrator`** | 執行端 **`Neon Low`**（`Orchestrator` 自動接力；兩次失敗停損） | 跑指令、看 traceback、修完重跑屬單線迴圈，不需開子代理 | Swarm 跨模組驗收 → 配 1 位專職 **`Verifier`**（只驗不改） |
 | **網頁實測／UI 互動／截圖檢查** | **`invoke_subagent`（`browser`）** | 系統預設 **`Model: "flash"`** | 平台專為瀏覽器操作優化的內建子代理，預設已降階為 `flash` | 靜態抓字或測 API → 主對話終端／工具直接處理 |
 
-> **黃金日常組合（4 原則）**：① **80% 日常（規劃＋寫碼＋跑測試）**開 `Orchestrator (Neon)` 單對話不開子代理；② **大範圍查檔盤點**派 `invoke_subagent (research, flash)` 由 Neon 收網；③ **高風險或改後抓漏**派 `opencode-runner` 免費異質唯讀；④ **大場面重武器**僅於「寫碼前大規格／補文件」用 **`EGM`**、「寫碼時 ≥3 獨立模組」用 **`/swarm`**。
+> **黃金日常組合（4 原則）**：① **80% 日常（規劃＋寫碼＋跑測試）**用 **`Neon Medium`**，多步驟開 **`Orchestrator (Neon High+Low)`**，複雜卡關切 **`Neon Extra High`**，皆單對話不開子代理；② **大範圍查檔盤點**派 `invoke_subagent (research, flash)` 由 Neon 收網；③ **高風險或改後抓漏**派 `opencode-runner` 免費異質唯讀；④ **大場面重武器**僅於「寫碼前大規格／補文件」用 **`EGM`**、「寫碼時 ≥3 獨立模組」用 **`/swarm`**。
 
 ### ② 派工定位與決策樹（主對話 ＋ 四種子代理模式）
 
 ```
 任務需求產生
   ├── 小改動、前後高度相依？（或想省費兼顧高階規劃但須維持單一連貫記憶？）
-  │     └── 【留在主對話】單模型（最快最省），或選用 Orchestrator（如 Neon 規劃＋Hydrogen 執行雙模型自動接力）
+  │     └── 【留在主對話】單模型（如日常 `Neon Medium`／卡關 `Neon Extra High`），或選用 `Orchestrator`（`Neon High+Low` 雙檔位自動接力）
   ├── 大範圍查資料、瀏覽器實測、單點協助？
   │     └── 【原生單工子代理（invoke_subagent）】如 research／browser／self，一對一派完即收、摘要回傳
   ├── 高風險邏輯（登入／權限／金流／刪檔）想換不同大腦抓漏？
@@ -80,10 +80,10 @@
 
 ### ③ 機制定位快速區分（為何不混用？）
 
-- **Orchestrator 雙模型接力 vs. 隔離子代理**：**Orchestrator 是「單一對話裡的大腦＋手腳自動交接」**（例如 `Gemini 4 Neon` 訂計畫／卡住時接手修正、`Gemini 4 Hydrogen` 負責改碼／建置／跑測試），對話記憶完全共用、**不開平行分身也不隔離記憶**，目的在於「用較少花費與時間拿到高階規劃品質」。因此它歸屬於「留在主對話」路線，無法取代需要隔離上下文防污染（`invoke_subagent`）、失憶評審（EGM）、異質抓漏（OpenCode）或平行寫碼（Swarm）的子代理模式。
+- **Orchestrator 雙模型接力 vs. 隔離子代理**：**Orchestrator 是「單一對話裡的大腦＋手腳自動交接」**（例如 `Neon High` 訂計畫／卡住時接手修正、`Neon Low` 負責改碼／建置／跑測試），對話記憶完全共用、**不開平行分身也不隔離記憶**，目的在於「用較少花費與時間拿到高階規劃品質」。因此它歸屬於「留在主對話」路線，無法取代需要隔離上下文防污染（`invoke_subagent`）、失憶評審（EGM）、異質抓漏（OpenCode）或平行寫碼（Swarm）的子代理模式。
 - **原生單工子代理 vs. Swarm 蜂群**：兩者雖都是平台原生機制，但 `invoke_subagent` 是一對一主從、完成即止；Swarm 則是多成員長效共享看板團隊（主對話退居 `Coordinator` 不親自寫碼），且系統規範禁止 AI 擅自啟動 Swarm，須由使用者主動輸入 `/swarm` 召喚（提問卡片第 ③ 題僅於大型平行任務主動提示）。
 - **EGM 外掛團隊 vs. OpenCode CLI**：EGM（7 個 `/egm-*` 技能＋10 個評審子代理）底層仍是透過 `invoke_subagent` 啟動「不帶歷史對話的隔離金魚」審查文件與架構；OpenCode CLI 則不受限於主對話的模型家族，改派他廠獨立模型（如 DeepSeek）對程式碼做唯讀抓漏，且不消耗主力額度。
-- **EGM vs. Swarm 模型指定差異（主代理為 Neon 時能否配 Hydrogen？）**：若主對話使用 `Gemini 4 Neon`，**Swarm 可透過 `model` 參數明確指定 Worker 為 `Gemini 4 Hydrogen`**；但 **EGM 底層走 `invoke_subagent`，僅支援 `inherit`（同主代理）／`flash_lite`／`flash`／`pro` 四個抽象檔位**，可在指令中要求金魚改用 `flash` 省額度，**無法直接指名 `Hydrogen` 具體型號**（背後對應型號由系統自動映射）。若不需多開隔離分身、只希望單一對話維持記憶並由 Neon 規劃＋Hydrogen 執行，則直接使用內建 `Orchestrator (Neon)` 模式。
+- **EGM vs. Swarm 模型指定差異**：若主對話使用 `Neon`，**Swarm 可透過 `model` 參數明確指定 Coordinator 與 Worker 檔位**（例如 `Neon High` 協調＋`Neon Low` 工兵）；但 **EGM 底層走 `invoke_subagent`，僅支援 `inherit`（同主代理）／`flash_lite`／`flash`／`pro` 四個抽象檔位**（選項區分標準「繼承主模型」與省額度「指定金魚用 `flash`」），**無法直接指名特定細部檔位**。若不需多開隔離分身、只希望單一對話維持記憶並由 `Neon High+Low` 接力，則直接使用內建 `Orchestrator` 模式。
 
 ### ④ Native Swarm 團隊協同核心架構原則
 
@@ -98,7 +98,7 @@
    - 嚴禁用 `@all` 廣播非全體必須知曉的狀態；跨代理人引用先前紀錄時一律標記序號（如 `#seq`），嚴禁複製貼上長文。
 4. **模型分級調度（Model Tiering：旗艦大腦 ＋ 輕快工兵）**：
    - Swarm 預設繼承主對話模型，但使用者指示具備最高優先權。
-   - **最佳架構配置**：由具備深層推理能力的大模型（如 **Gemini 4 Neon**）擔任 Coordinator 負責高階決策與架構拆分；底下的多個 Workers 則指派高速度、低延遲且配額充裕的 **Gemini 4 Hydrogen**。既能確保架構品質，又大幅降低團隊高頻看板對話帶來的額度消耗。
+   - **最佳架構配置**：由具備深層推理能力的高階檔位（**`Neon High`**）擔任 Coordinator 負責高階決策與架構拆分；底下的多個 Workers 則指派高速度、低延遲且配額充裕的 **`Neon Low`**。既能確保架構品質，又大幅降低團隊高頻看板對話帶來的額度消耗。
 5. **為何由全域 Rules（提問卡片）提示守門？**
    - Skill 是被動載入的手冊，而系統規範又禁止 AI 擅自啟動 Swarm，模型無法自行決定啟用平行團隊。
    - 由全域規則的「提問先行（`ask_question`）」第 ③ 題作為前置判斷與提醒（小改動／高度相依不問；符合條件時於卡片選項主動提示「3 個以上獨立模組平行開發可由使用者指定啟用 `/swarm`」），才能確保使用者對派工規模與額度消耗擁有完全控制權。
